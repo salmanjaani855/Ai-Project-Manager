@@ -1,0 +1,153 @@
+/**
+ * Project Manager Dashboard — Neumorphism Dark UI
+ * Source: Figma Uc0LMrAe6BgbFrqgGLXX9y / node 10:0
+ * Values extracted from get_design_context + get_variable_defs (exact unless noted).
+ */
+
+:root {
+  /* ——— Surfaces ——— */
+  --neu-bg: #2c2f33;
+  --neu-surface: #2c2f33;
+  --neu-highlight: #3b4451;
+  --neu-shadow: #000000;
+  --neu-card-shadow-dark: rgba(16, 16, 18, 0.75);
+  --neu-card-highlight: #262e32;
+
+  /* ——— Brand / accent ——— */
+  --color-logo-bg: #144884;
+  --color-logo-text: #ebdbdb;
+  --color-accent: #1a91fa;
+  --color-accent-deep: #0e64cb;
+  --color-accent-mid: #2e81df;
+  --color-accent-research: #155eb0;
+  --color-accent-design: #7195bd;
+  --color-accent-testing: #b3d2f5;
+
+  /* ——— Text ——— */
+  --color-text-primary: #eeeeee;
+  --color-text-white: #ffffff;
+  --color-text-nav: #cedbdc;
+  --color-text-section: #c8d3f1;
+  --color-text-label: #f2f5f8;
+  --color-text-muted: #adb9d8;
+  --color-text-role: #8a88b7;
+
+  /* ——— Gradients ——— */
+  --gradient-project-card: linear-gradient(
+    138.6875598041682deg,
+    rgb(29, 91, 169) 0%,
+    rgb(10, 50, 90) 100%
+  );
+
+  /* ——— Radii (exact from Figma) ——— */
+  --radius-xs: 8px;
+  --radius-sm: 12.446px;
+  --radius-md: 18.669px;
+  --radius-lg: 24.892px;
+  --radius-bar: 28.626px;
+  --radius-pill: 124.46px;
+  --radius-circle: 248.921px;
+  --radius-ring: 331.395px;
+
+  /* ——— Typography ——— */
+  --font-logo: "Baloo 2", system-ui, sans-serif;
+  --font-ui: "Montserrat", system-ui, sans-serif;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+
+  --fs-logo: 36px;
+  --fs-nav: 24px;
+  --fs-name: 22.403px;
+  --fs-add-title: 33px;
+  --fs-stat: 18px;
+  --fs-body-lg: 16px;
+  --fs-cta: 15px;
+  --fs-section: 14px;
+  --fs-body: 12px;
+  --fs-meta: 10px;
+  --fs-toggle: 9px;
+  --fs-micro: 8px;
+
+  /* ——— Layout (frame 10:0 = 1920×1360) ——— */
+  --frame-w: 1920px;
+  --frame-h: 1360px;
+  --sidebar-w: 150px;
+  --navbar-h: 120px;
+  --main-left: 203px;
+  --right-panel-w: 400px;
+  --right-panel-x: 1487px;
+  --gap-cards: 28px; /* estimate: 631-203-400 = 28 */
+
+  /* ——— Shadow tokens (raw, for composition) ——— */
+  --shadow-raised-sm: -5px -5px 15px 0px var(--neu-highlight),
+    5px 5px 15px 0px var(--neu-shadow);
+  --shadow-raised: -6.223px -6.223px 18.669px 0px var(--neu-highlight),
+    6.223px 6.223px 18.669px 0px var(--neu-shadow);
+  --shadow-raised-card: 14px 14px 40px 0px var(--neu-card-shadow-dark),
+    -7px -7px 30px 0px var(--neu-card-highlight);
+  --shadow-inset-soft: inset -6.223px -6.223px 18.669px 0px var(--neu-highlight),
+    inset 6.223px 6.223px 18.669px 0px var(--neu-shadow);
+  --shadow-inset-pressed: inset -6.223px -6.223px 6.223px 0px var(--neu-highlight),
+    inset 3.734px 3.734px 6.223px 0px var(--neu-shadow);
+  --shadow-inset-deep: inset -12.446px -12.446px 31.115px 0px var(--neu-highlight),
+    inset 12.446px 12.446px 31.115px 0px var(--neu-shadow);
+  --shadow-inset-ring: inset -16.57px -16.57px 41.424px 0px var(--neu-highlight),
+    inset 16.57px 16.57px 41.424px 0px var(--neu-shadow);
+  --shadow-inset-bar: inset -5px -5px 5px 0px var(--neu-highlight),
+    inset 3px 3px 5px 0px var(--neu-shadow);
+  --shadow-bar-fill: 1.431px 1.431px 2.863px 0px rgba(136, 160, 183, 0.35);
+  --shadow-ring-mid: 16.57px 16.57px 41.424px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* Primary raised control (sidebar icons, nav Message/Help, table rows, legend swatches)
+   Matches Figma style usage scaled ~6.223 / 18.669; named style "Black / Shadow / Button" is 5/15. */
+.neu-raised {
+  background-color: var(--neu-surface);
+  box-shadow: -6.223px -6.223px 18.669px 0px #3b4451,
+    6.223px 6.223px 18.669px 0px black;
+}
+
+/* Soft inset wells (See More, Weekly toggle knob track, namebar-adjacent wells) */
+.neu-inset {
+  background-color: var(--neu-surface);
+  box-shadow: inset -6.223px -6.223px 18.669px 0px #3b4451,
+    inset 6.223px 6.223px 18.669px 0px black;
+}
+
+/* Active / pressed nav tab (Dashboard) — asymmetric inner shadows */
+.neu-pressed {
+  background-color: var(--neu-surface);
+  box-shadow: inset -6.223px -6.223px 6.223px 0px #3b4451,
+    inset 3.734px 3.734px 6.223px 0px black;
+}
+
+/* Large panel / card elevation (project cards, activities, schedule, charts) */
+.neu-raised-card {
+  box-shadow: 14px 14px 40px 0px rgba(16, 16, 18, 0.75),
+    -7px -7px 30px 0px #262e32;
+}
+
+/* Avatar / circular photo wells */
+.neu-inset-deep {
+  background-color: var(--neu-surface);
+  box-shadow: inset -12.446px -12.446px 31.115px 0px #3b4451,
+    inset 12.446px 12.446px 31.115px 0px black;
+}
+
+/* Progress-ring outer well */
+.neu-inset-ring {
+  background-color: var(--neu-surface);
+  box-shadow: inset -16.57px -16.57px 41.424px 0px #3b4451,
+    inset 16.57px 16.57px 41.424px 0px black;
+}
+
+/* Compact raised (namebar pill) — matches named style Black / Shadow / Button */
+.neu-raised-sm {
+  background-color: var(--neu-surface);
+  box-shadow: -5px -5px 15px 0px #3b4451, 5px 5px 15px 0px black;
+}
+
+/* Vertical bar chart track */
+.neu-inset-bar {
+  background-color: var(--neu-surface);
+  box-shadow: inset -5px -5px 5px 0px #3b4451, inset 3px 3px 5px 0px black;
+}

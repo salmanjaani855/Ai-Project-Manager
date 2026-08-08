@@ -1,0 +1,96 @@
+.panel {
+  padding: 22px 18px;
+  border-radius: var(--radius-md);
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-raised-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 420px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-section);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.seeMore {
+  align-self: center;
+  margin-top: auto;
+  min-width: 140px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-inset-soft);
+  color: var(--color-text-nav);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+}
+
+.iconWell {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-inset-deep);
+  overflow: hidden;
+}
+
+.iconWell img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.time {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.eventTitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-white);
+}
+
+.place {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}

@@ -1,0 +1,47 @@
+.panel {
+  max-width: 720px;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-raised-card);
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text-white);
+}
+
+.copy {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-text-nav);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.buttonPrimary {
+  color: var(--color-accent);
+  box-shadow: var(--shadow-inset-pressed);
+}

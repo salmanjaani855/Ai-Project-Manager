@@ -1,0 +1,163 @@
+.topBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.memberList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.memberCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-inset-soft);
+}
+
+.memberAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-inset-deep);
+}
+
+.memberMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.memberName {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-white);
+}
+
+.memberRole {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.addMember {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-inset-soft);
+}
+
+.avatarPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.avatarOption {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+.avatarOption img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatarOptionActive {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-raised);
+}
+
+.taskCard {
+  position: relative;
+}
+
+.taskDelete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--neu-surface);
+  box-shadow: var(--shadow-raised);
+  /* Always fully visible with a red tint so the control reads as "delete" at rest. */
+  color: var(--color-danger, #e05b5b);
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.taskDelete:hover:not(:disabled),
+.taskDelete:focus-visible {
+  color: #ff9b9b;
+  background: rgba(248, 113, 113, 0.14);
+  box-shadow: var(--shadow-inset-pressed);
+}
+
+.taskDeleteBusy {
+  cursor: progress;
+}
+
+.taskDelete:disabled {
+  cursor: not-allowed;
+}
+
+.taskDeleteSpinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: taskDeleteSpin 0.7s linear infinite;
+}
+
+@keyframes taskDeleteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.success {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .topBar {
+    flex-direction: column;
+  }
+}
